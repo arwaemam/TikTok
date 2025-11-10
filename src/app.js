@@ -1,3 +1,5 @@
+console.log("🚀 App started!");
+
 // Express app setup
 import express from "express";
 import dotenv from "dotenv";
