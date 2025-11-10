@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema({
-    email: { type: String, required: true, unique: true },
+    email: { type: String, required: true },
     passwordHash: { type: String, required: true },
     name: { type: String, required: true },
 
@@ -73,5 +73,8 @@ userSchema.post('findOneAndDelete', async function(doc) {
         console.error('Error in user post-delete hook:', err);
     }
 });
+
+// Create index for email
+userSchema.index({ email: 1 }, { unique: true });
 
 export default mongoose.model('User', userSchema);

@@ -15,15 +15,15 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(cors());
+app.use(cors({
+  origin: process.env.CLIENT_URL || '*',
+  credentials: true
+}));
 app.use(morgan('dev'));
 
 // connect to DB
 connectDB();
 
-app.get("/", (req, res) => {
-  res.send("🚀 TikTok Clone Backend API running...");
-});
 // Routes
 import userRoutes from './routes/user.routes.js';
 import postRoutes from './routes/posts.routes.js';
